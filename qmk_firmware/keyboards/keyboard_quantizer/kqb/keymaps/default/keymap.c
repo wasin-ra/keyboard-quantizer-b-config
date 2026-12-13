@@ -226,7 +226,7 @@ bool report_parser_user(uint8_t const *buf, uint16_t len, matrix_row_t *current_
 // "chreset" command) cuts the port power briefly, so mtk64erp boots again while the
 // Quantizer is already running.
 #ifndef KQB_STARTUP_CHRESET_MS
-#    define KQB_STARTUP_CHRESET_MS 3000
+#    define KQB_STARTUP_CHRESET_MS 8000
 #endif
 
 // Note: the BMP (nRF52) protocol of this firmware never calls housekeeping_task_user(),
