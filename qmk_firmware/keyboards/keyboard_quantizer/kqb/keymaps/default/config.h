@@ -16,6 +16,8 @@
 
 #pragma once
 
+#define DISABLE_MSC 1 // same as official no_msc build (MSC build: CH559 did not respond)
+
 #define VIAL_KEYBOARD_UID {0xE6, 0x96, 0xBE, 0x30, 0x96, 0x0F, 0x22, 0x95}
 #define VIAL_UNLOCK_COMBO_ROWS { 0, 1 }
 #define VIAL_UNLOCK_COMBO_COLS { 0, 1 }
