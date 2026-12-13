@@ -129,6 +129,16 @@
       "name": "ENABLE_JP_KEY_ON_US_OS_OVERRIDE",
       "title": "Enable JP keyboard on US OS override",
       "shortName": "JU\nOVR"
+    },
+    {
+      "name": "BLE_HOST1",
+      "title": "Switch to BLE and connect to host ID0",
+      "shortName": "BLE\nHOST1"
+    },
+    {
+      "name": "BLE_HOST2",
+      "title": "Switch to BLE and connect to host ID1",
+      "shortName": "BLE\nHOST2"
     }
   ],
   "layouts": {
