@@ -217,3 +217,22 @@ bool report_parser_user(uint8_t const *buf, uint16_t len, matrix_row_t *current_
 
     return parse_report(packet_header->dev_num, report, packet_header->len);
 }
+
+// ---------------------------------------------------------------------------
+// Power-cycle the attached keyboard once after the Quantizer has started.
+// When the Quantizer and mtk64erp are powered at the same time, mtk64erp (QMK split)
+// gives up waiting for USB (SPLIT_USB_TIMEOUT, about 2 s) and starts as the slave half
+// (only the animation on the OLED, no input). Resetting the CH559 (same as the CLI
+// "chreset" command) cuts the port power briefly, so mtk64erp boots again while the
+// Quantizer is already running.
+#ifndef KQB_STARTUP_CHRESET_MS
+#    define KQB_STARTUP_CHRESET_MS 3000
+#endif
+
+void housekeeping_task_user(void) {
+    static bool done = false;
+    if (!done && timer_read32() > KQB_STARTUP_CHRESET_MS) {
+        done = true;
+        send_reset_cmd();
+    }
+}
