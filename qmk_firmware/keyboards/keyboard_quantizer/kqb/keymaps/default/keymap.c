@@ -228,6 +228,9 @@ bool report_parser_user(uint8_t const *buf, uint16_t len, matrix_row_t *current_
 #ifndef KQB_STARTUP_CHRESET_MS
 #    define KQB_STARTUP_CHRESET_MS 8000
 #endif
+#ifndef KQB_STARTUP_CHRESET_HOLD_MS
+#    define KQB_STARTUP_CHRESET_HOLD_MS 500
+#endif
 
 // Note: the BMP (nRF52) protocol of this firmware never calls housekeeping_task_user(),
 // so this runs from matrix_scan_user(), which kqb.c calls from matrix_scan_kb().
@@ -235,6 +238,11 @@ void matrix_scan_user(void) {
     static bool done = false;
     if (!done && timer_read32() > KQB_STARTUP_CHRESET_MS) {
         done = true;
-        send_reset_cmd();
+        // send_reset_cmd() only pulses the reset line for a few microseconds, which is not
+        // always enough to drop the port power. Hold the CH559 in reset long enough for
+        // mtk64erp to power off completely, then release it.
+        gpio_write_pin_high(KQB_PIN_CHRST);
+        wait_ms(KQB_STARTUP_CHRESET_HOLD_MS);
+        gpio_write_pin_low(KQB_PIN_CHRST);
     }
 }
