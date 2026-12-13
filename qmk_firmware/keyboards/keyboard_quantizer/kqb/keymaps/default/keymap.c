@@ -229,7 +229,9 @@ bool report_parser_user(uint8_t const *buf, uint16_t len, matrix_row_t *current_
 #    define KQB_STARTUP_CHRESET_MS 3000
 #endif
 
-void housekeeping_task_user(void) {
+// Note: the BMP (nRF52) protocol of this firmware never calls housekeeping_task_user(),
+// so this runs from matrix_scan_user(), which kqb.c calls from matrix_scan_kb().
+void matrix_scan_user(void) {
     static bool done = false;
     if (!done && timer_read32() > KQB_STARTUP_CHRESET_MS) {
         done = true;
